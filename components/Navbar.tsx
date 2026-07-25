@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
 import { getToken, removeToken } from "@/lib/auth";
 
 const links = [
@@ -12,17 +11,14 @@ const links = [
 ];
 
 export default function Navbar() {
+  // usePathname() re-renders this component on every navigation, so reading
+  // getToken() here stays fresh without needing setState inside an effect.
   const pathname = usePathname();
   const router = useRouter();
-  const [loggedIn, setLoggedIn] = useState(false);
-
-  useEffect(() => {
-    setLoggedIn(!!getToken());
-  }, [pathname]);
+  const loggedIn = !!getToken();
 
   function handleLogout() {
     removeToken();
-    setLoggedIn(false);
     router.push("/login");
   }
 

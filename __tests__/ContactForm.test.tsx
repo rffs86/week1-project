@@ -156,9 +156,7 @@ describe("ContactForm — API submission", () => {
     fillAndSubmit();
 
     await waitFor(() =>
-      expect(
-        screen.getByRole("button", { name: /sending/i })
-      ).toBeDisabled()
+      expect(screen.getByRole("button", { name: /sending/i })).toBeDisabled()
     );
   });
 });

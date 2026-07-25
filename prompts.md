@@ -24,15 +24,15 @@ All deliverables implemented. CORS was already configured on the backend (`week2
 
 ### Files created / modified
 
-| File | Purpose |
-|---|---|
-| `lib/auth.ts` | `getToken` / `setToken` / `removeToken` over `localStorage` |
-| `app/login/page.tsx` | Login route at `/login` |
-| `components/LoginForm.tsx` | Email + password form; POSTs `application/x-www-form-urlencoded` to `POST /auth/login`; stores JWT on success |
-| `app/contact/page.tsx` | Converted to client component; redirects to `/login` on mount if no token |
-| `components/ContactForm.tsx` | Async submit to `POST /tasks/` with `Authorization: Bearer` header; loading + error states; redirects on missing/expired token |
-| `components/Navbar.tsx` | Reads token on every route change; shows **Log out** button when logged in, **Sign in** link otherwise |
-| `__tests__/ContactForm.test.tsx` | Expanded from 3 → 8 tests; added auth redirect, API success/error, 401, loading-state, and network-failure cases |
+| File                             | Purpose                                                                                                                        |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `lib/auth.ts`                    | `getToken` / `setToken` / `removeToken` over `localStorage`                                                                    |
+| `app/login/page.tsx`             | Login route at `/login`                                                                                                        |
+| `components/LoginForm.tsx`       | Email + password form; POSTs `application/x-www-form-urlencoded` to `POST /auth/login`; stores JWT on success                  |
+| `app/contact/page.tsx`           | Converted to client component; redirects to `/login` on mount if no token                                                      |
+| `components/ContactForm.tsx`     | Async submit to `POST /tasks/` with `Authorization: Bearer` header; loading + error states; redirects on missing/expired token |
+| `components/Navbar.tsx`          | Reads token on every route change; shows **Log out** button when logged in, **Sign in** link otherwise                         |
+| `__tests__/ContactForm.test.tsx` | Expanded from 3 → 8 tests; added auth redirect, API success/error, 401, loading-state, and network-failure cases               |
 
 ### Auth flow
 
@@ -73,19 +73,19 @@ All deliverables implemented successfully. Here is what was built:
 
 ### Files created / modified
 
-| File | Purpose |
-|---|---|
-| `components/Navbar.tsx` | Shared client-side navbar with active-link highlighting via `usePathname` |
-| `components/ContactForm.tsx` | `"use client"` form with name/email/message validation and success state |
-| `app/layout.tsx` | Root layout — wraps every page with `<Navbar>` and a footer |
-| `app/page.tsx` | Home page with hero section and feature cards |
-| `app/about/page.tsx` | About page with skills list and project tech-stack table |
-| `app/contact/page.tsx` | Contact page — renders `<ContactForm>` |
-| `__tests__/ContactForm.test.tsx` | 3 Jest + RTL unit tests for the contact form |
-| `jest.config.ts` | Jest configuration using `next/jest.js` transform |
-| `jest.setup.ts` | Imports `@testing-library/jest-dom` matchers |
-| `.prettierrc` | Prettier configuration (semi, singleQuote, tabWidth, etc.) |
-| `package.json` | Added `test` and `format` scripts; added dev dependencies |
+| File                             | Purpose                                                                   |
+| -------------------------------- | ------------------------------------------------------------------------- |
+| `components/Navbar.tsx`          | Shared client-side navbar with active-link highlighting via `usePathname` |
+| `components/ContactForm.tsx`     | `"use client"` form with name/email/message validation and success state  |
+| `app/layout.tsx`                 | Root layout — wraps every page with `<Navbar>` and a footer               |
+| `app/page.tsx`                   | Home page with hero section and feature cards                             |
+| `app/about/page.tsx`             | About page with skills list and project tech-stack table                  |
+| `app/contact/page.tsx`           | Contact page — renders `<ContactForm>`                                    |
+| `__tests__/ContactForm.test.tsx` | 3 Jest + RTL unit tests for the contact form                              |
+| `jest.config.ts`                 | Jest configuration using `next/jest.js` transform                         |
+| `jest.setup.ts`                  | Imports `@testing-library/jest-dom` matchers                              |
+| `.prettierrc`                    | Prettier configuration (semi, singleQuote, tabWidth, etc.)                |
+| `package.json`                   | Added `test` and `format` scripts; added dev dependencies                 |
 
 ### Test results
 
