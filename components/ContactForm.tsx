@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { getToken } from "@/lib/auth";
 
 interface FormFields {
   name: string;
@@ -27,6 +29,7 @@ function validate(fields: FormFields): FormErrors {
 }
 
 export default function ContactForm() {
+  const router = useRouter();
   const [fields, setFields] = useState<FormFields>({
     name: "",
     email: "",
@@ -34,6 +37,8 @@ export default function ContactForm() {
   });
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [apiError, setApiError] = useState<string | null>(null);
 
   function handleChange(
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -45,14 +50,53 @@ export default function ContactForm() {
     }
   }
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+
     const validationErrors = validate(fields);
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       return;
     }
-    setSubmitted(true);
+
+    const token = getToken();
+    if (!token) {
+      router.push("/login");
+      return;
+    }
+
+    setLoading(true);
+    setApiError(null);
+
+    try {
+      const res = await fetch("http://localhost:8000/tasks/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          title: `Contact: ${fields.name}`,
+          description: `From: ${fields.email}\n\n${fields.message}`,
+        }),
+      });
+
+      if (!res.ok) {
+        if (res.status === 401) {
+          router.push("/login");
+          return;
+        }
+        const data: { detail?: string } = await res.json().catch(() => ({}));
+        setApiError(data.detail ?? "Failed to send message. Please try again.");
+        return;
+      }
+
+      setSubmitted(true);
+    } catch {
+      setApiError("Could not reach the server. Is the backend running?");
+    } finally {
+      setLoading(false);
+    }
   }
 
   if (submitted) {
@@ -77,6 +121,15 @@ export default function ContactForm() {
       noValidate
       className="flex flex-col gap-5 bg-white rounded-xl border border-gray-200 p-6 shadow-sm"
     >
+      {apiError && (
+        <div
+          role="alert"
+          className="rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700"
+        >
+          {apiError}
+        </div>
+      )}
+
       <div className="flex flex-col gap-1">
         <label htmlFor="name" className="text-sm font-medium text-gray-700">
           Name
@@ -145,9 +198,10 @@ export default function ContactForm() {
 
       <button
         type="submit"
-        className="mt-1 px-6 py-2.5 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-colors self-start"
+        disabled={loading}
+        className="mt-1 px-6 py-2.5 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-colors self-start disabled:opacity-60 disabled:cursor-not-allowed"
       >
-        Send Message
+        {loading ? "Sending…" : "Send Message"}
       </button>
     </form>
   );
